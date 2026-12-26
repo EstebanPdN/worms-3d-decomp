@@ -7,10 +7,9 @@ GD=${GD:A}
 [[ $(shasum -a 256 "$GD/sys/main.dol" | cut -d' ' -f1) == bb1b36b9bbb806688e616208254907ae2af59d2e191ff839b3a046a6c2c6f514 ]] || { print -u2 "Expected GWMP8P revision 0 (sys/main.dol)."; exit 1; }
 [ -d "$GD/files" ] || { echo "Faltan los datos del juego en $GD"; exit 1; }
 cd "$P" || exit 1
-mkdir -p $W3DP/lua $W3DP/lua_ll $W3DP/objs $W3DP/ll
+mkdir -p $W3DP/lua $W3DP/lua_ll $W3DP/objs $W3DP/ll || exit 1
 for ir in "" --ir; do
-  r=$(python3 tools/lift/lift_all.py --no-lift ${=ir} --jobs ${W3D_JOBS:-10} | grep -E '^compilan'); print -- "$r"
-  [[ $r == *"fallan 0"* ]] || { echo "Hay unidades que no compilan: ver $W3DP/lift-errors.json"; exit 1; }
+  python3 tools/lift/lift_all.py --no-lift ${=ir} --jobs ${W3D_JOBS:-10} || exit 1
 done
 LUA=(-I core/lua/include -I core/lua/src -DNDEBUG '-DLUA_USER_H="lua_game_port_user.h"')
 for f in core/lua/src/*.cpp core/lua/lib/*.cpp; do b=${f:t:r}; [[ $b == ltests || $b == lua || $b == luac ]] && continue

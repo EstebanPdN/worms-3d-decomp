@@ -53,6 +53,8 @@ zsh port/package-macos.sh
 open -a "./port/build/Worms 3D.app" --args "/path/to/GWMP8P"
 ```
 
+Run `python3 port/tests/check_lift.py` to test the compiler and its error reports without disc data. If compilation stops, check `port/build/work/lift-errors.json` for object files or `port/build/work/lift-ir-errors.json` for LLVM IR.
+
 The default output directory is `port/build/`. The app includes my port code and twelve interface graphics drawn for the port. It reads original textures, scripts, levels, audio and DOL data from your extracted folder. I left the optional *Ultimate Mayhem* asset packs out of this preview.
 
 ## Where to find the code

@@ -22,8 +22,8 @@ for f in led['functions']:
     by_src[f['source']].append(int(f['address'], 16))
     names_by_src[f['source']].add(f.get('name') or f.get('symbol'))
 platform = {s for s, ad in by_src.items() if all(ZONE[0] <= x < ZONE[1] for x in ad)}
-skipped = [s for s in srcs if s.startswith(SKIP_PREFIX) or s in platform]
-srcs = [s for s in srcs if s not in set(skipped)]
+skipped = {s for s in srcs if s.startswith(SKIP_PREFIX) or s in platform}
+srcs = [s for s in srcs if s not in skipped]
 print('sustituidas por la plataforma', len(platform), 'omitidas en total', len(skipped))
 inc = collections.defaultdict(list); flags = collections.defaultdict(list)
 for mf in glob.glob(f'{ROOT}/config/GWMP8P/game-units/*.json'):
@@ -179,12 +179,25 @@ with cf.ThreadPoolExecutor(a.jobs) as ex:
             for e in errs: E0[norm(e)] += 1
 print('compilan', ok, 'de', len(srcs), 'fallan', len(bad))
 print('--- errores por nº de archivos'); [print(' ', n, e) for e, n in F0.most_common(35)]
-if a.ir: sys.exit(0)
-fin = dict(target=a.target, total=len(srcs), ok=ok, failing=len(bad), skipped=len(skipped), errors_by_file=F0.most_common(120), errors_by_count=E0.most_common(60), bad_sample=sorted(bad, key=lambda x: x[1])[:80], lift_stats=tot, problems=prob[:200], member_pointer_fields=sorted(set(pmf)))
-if a.target == ap.get_default('target'): json.dump(fin, open(f'{ROOT}/port/docs-data/lift-census.json', 'w'), indent=1)  # el censo es del destino principal
-if a.only and os.path.exists(f'{TMP}/lift-errors.json'):
+error_path = os.path.join(TMP, 'lift-ir-errors.json' if a.ir else 'lift-errors.json')
+os.makedirs(TMP, exist_ok=True)
+if (a.only or a.limit) and os.path.exists(error_path):
     # Una pasada parcial solo actualiza las fuentes que ha compilado.
-    prev = json.load(open(f'{TMP}/lift-errors.json'))
-    for s_ in srcs: prev.pop(s_, None)
-    prev.update(detail); detail = prev
-json.dump(detail, open(f'{TMP}/lift-errors.json', 'w'), indent=0)
+    with open(error_path) as stream:
+        prev = json.load(stream)
+    for s_ in srcs:
+        prev.pop(s_, None)
+    prev.update(detail)
+    detail = prev
+with open(error_path, 'w') as stream:
+    json.dump(detail, stream, indent=0)
+if bad:
+    print(f'Unidades con errores: {error_path}', file=sys.stderr)
+if a.ir:
+    sys.exit(bool(bad))
+fin = dict(target=a.target, total=len(srcs), ok=ok, failing=len(bad), skipped=len(skipped), errors_by_file=F0.most_common(120), errors_by_count=E0.most_common(60), bad_sample=sorted(bad, key=lambda x: x[1])[:80], lift_stats=tot, problems=prob[:200], member_pointer_fields=sorted(set(pmf)))
+if a.target == ap.get_default('target') and not (a.limit or a.only):
+    # El censo completo no debe cambiar al repetir una sola unidad.
+    with open(f'{ROOT}/port/docs-data/lift-census.json', 'w') as stream:
+        json.dump(fin, stream, indent=1)
+sys.exit(bool(bad))
