@@ -1,8 +1,38 @@
-# Worms 3D Decomp
+<h1 align="center">Worms 3D Decomp</h1>
+
+<p align="center">
+  <a href="https://github.com/EstebanPdN/worms-3d-decomp/releases"><img src="https://img.shields.io/github/v/release/EstebanPdN/worms-3d-decomp?include_prereleases&amp;sort=date&amp;display_name=tag&amp;label=release&amp;color=207451" alt="Newest release including prereleases" height="22"></a>
+  <a href="#run-on-macos"><img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fgithub.com%2FEstebanPdN%2Fworms-3d-decomp%2Freleases.atom&amp;query=substring-before%28substring-after%28%2F%2F%2A%5Blocal-name%28%29%3D%27entry%27%5D%5B1%5D%2F%2A%5Blocal-name%28%29%3D%27content%27%5D%2C+%27Worms-3D-%27%29%2C+%27.zip%27%29&amp;label=platform&amp;color=466982" alt="Platform of the Mac preview" height="22"></a>
+  <a href="https://github.com/EstebanPdN/worms-3d-decomp/releases"><img src="https://img.shields.io/github/downloads/EstebanPdN/worms-3d-decomp/total?label=downloads&amp;color=29698A" alt="Downloads of all GitHub release assets, including checksums and QR codes" height="22"></a>
+  <a href="https://github.com/EstebanPdN/worms-3d-decomp/graphs/contributors"><img src="https://img.shields.io/github/languages/top/EstebanPdN/worms-3d-decomp?color=7359a5" alt="Top language" height="22"></a>
+  <a href="https://github.com/EstebanPdN/worms-3d-decomp"><img src="https://img.shields.io/github/stars/EstebanPdN/worms-3d-decomp?style=flat&amp;color=a56c19&amp;label=stars" alt="GitHub stars" height="22"></a>
+</p>
+
+<p align="center">
+  <img src="docs/assets/logo-hd.png" alt="Worms 3D" width="460">
+</p>
+
+<p align="center">
+  <strong>From the European GameCube disc to a native Apple Silicon build.</strong>
+</p>
+
+<p align="center">
+  <a href="https://estebanpdn.github.io/worms-3d-decomp/">Function map</a> ·
+  <a href="#how-much-have-i-recovered">Progress</a> ·
+  <a href="#run-on-macos">Run on macOS</a> ·
+  <a href="#build-the-mac-app">Build</a> ·
+  <a href="https://github.com/EstebanPdN/worms-3ds">Worms 3DS</a> ·
+  <a href="#credits">Credits</a>
+</p>
+
+<p align="center">
+  <a href="https://estebanpdn.github.io/"><img src="https://raw.githubusercontent.com/EstebanPdN/CitroGX/1954162cdf331aaa0b5793b4b95fcc43497b8c1d/docs/images/website.svg" alt="Website" width="142" height="46"></a>
+  <a href="https://estebanpdn.github.io/discord"><img src="https://raw.githubusercontent.com/EstebanPdN/CitroGX/1954162cdf331aaa0b5793b4b95fcc43497b8c1d/docs/images/discord-official.svg" alt="Join Discord" width="166" height="46"></a>
+  <a href="https://www.youtube.com/@EstebansForge"><img src="https://raw.githubusercontent.com/EstebanPdN/CitroGX/1954162cdf331aaa0b5793b4b95fcc43497b8c1d/docs/images/youtube.svg" alt="YouTube" width="142" height="46"></a>
+  <a href="https://www.patreon.com/c/EstebanPdN"><img src="https://raw.githubusercontent.com/EstebanPdN/CitroGX/1954162cdf331aaa0b5793b4b95fcc43497b8c1d/docs/images/patreon.svg" alt="Support on Patreon" width="216" height="46"></a>
+</p>
 
 I started recovering the European GameCube version of *Worms 3D* so I could bring it to New Nintendo 3DS. This is my recovery work, the function tracker I used along the way, and my native Apple Silicon port. Both ports read game data from your own disc.
-
-[Explore the function map](https://estebanpdn.github.io/worms-3d-decomp/) · [Download the Mac app](https://github.com/EstebanPdN/worms-3d-decomp/releases/tag/macos-preview-01) · [Worms 3DS](https://github.com/EstebanPdN/worms-3ds)
 
 This project was developed with the help of [OpenAI Codex](https://openai.com/codex/) and [Claude Code](https://claude.com/product/claude-code). Learn more about the development process [here](AI_DEVELOPMENT.md).
 
@@ -26,6 +56,12 @@ python3 tools/verify_progress.py "/path/to/GWMP8P/sys/main.dol"
 ```
 
 ## Run on macOS
+
+<p align="center">
+  <a href="https://github.com/EstebanPdN/worms-3d-decomp/releases/download/macos-preview-01/Worms-3D-macOS-arm64.zip">Download macOS arm64 · macos-preview-01</a> ·
+  <a href="https://github.com/EstebanPdN/worms-3d-decomp/releases/tag/macos-preview-01">Release notes</a> ·
+  <a href="https://github.com/EstebanPdN/worms-3d-decomp/releases">All releases</a>
+</p>
 
 1. Use an Apple Silicon Mac with macOS 27 or later and a Metal-capable display environment. Install SDL3 with Apple Silicon Homebrew using `brew install sdl3`. The executable loads SDL3 from `/opt/homebrew/opt/sdl3/lib/libSDL3.0.dylib`.
 2. Extract your own European GameCube disc into a folder. Using [nodtool](https://github.com/encounter/nod/releases/tag/v2.0.0-alpha.12), run `nodtool extract "Worms 3D.rvz" "GWMP8P"`. The same command accepts a clean GameCube ISO. Keep the full `files/` and `sys/` directories together. The expected SHA-256 of `sys/main.dol` is `bb1b36b9bbb806688e616208254907ae2af59d2e191ff839b3a046a6c2c6f514`.
@@ -74,4 +110,4 @@ I recovered and organized the matching units, built the tracker and developed th
 
 Lua, zlib, newlib, STLport and the GCC STL contributors wrote the libraries used in this work. Their copyright notices, license terms and source provenance are retained with the [vendor sources](source/vendor). SDL3 is provided separately by the SDL project. I used Ghidra for function discovery and REA for instruction analysis. Nunito and Lilita One carry their respective SIL Open Font License notices in [the tracker assets](docs/assets).
 
-[Join Esteban's Forge on Discord](https://discord.com/servers/esteban-s-forge-1533248895663210506)
+[Join Esteban's Forge on Discord](https://estebanpdn.github.io/discord)
